@@ -1,0 +1,7 @@
+var calls = 0;
+false and (calls = calls + 1);
+true or (calls = calls + 1);
+print calls; // expect: 0
+print nil or "default"; // expect: default
+print 0 and "zero is truthy"; // expect: zero is truthy
+print false or false; // expect: false

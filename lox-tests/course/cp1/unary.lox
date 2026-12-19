@@ -1,0 +1,3 @@
+// stage: parse
+!!true == -(-3)
+// expect: (== (! (! true)) (- (group (- 3.0))))

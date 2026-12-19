@@ -1,0 +1,3 @@
+print "before"; // expect: before
+print -"oops"; // expect runtime error: Operand must be a number.
+print "after";

@@ -1,0 +1,5 @@
+// stage: scan
+// expect: EOF  null
+// The scanner reports the line where it gave up: the end of the file.
+// [line 6] Error: Unterminated string.
+"abc

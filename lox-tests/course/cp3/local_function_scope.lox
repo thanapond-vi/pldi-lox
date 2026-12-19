@@ -1,0 +1,5 @@
+{
+  fun hidden() { return 1; }
+  print hidden(); // expect: 1
+}
+print hidden(); // expect runtime error: Undefined variable 'hidden'.

@@ -1,0 +1,2 @@
+// stage: parse
+* 3 // Error at '*': Expect expression.

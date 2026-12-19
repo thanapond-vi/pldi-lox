@@ -1,0 +1,3 @@
+// stage: evaluate
+10 / 4
+// expect: 2.5

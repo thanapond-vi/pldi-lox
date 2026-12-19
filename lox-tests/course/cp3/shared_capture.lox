@@ -1,0 +1,15 @@
+var inc;
+var get;
+
+fun setup() {
+  var n = 0;
+  fun i() { n = n + 1; }
+  fun g() { return n; }
+  inc = i;
+  get = g;
+}
+
+setup();
+inc();
+inc();
+print get(); // expect: 2

@@ -1,0 +1,7 @@
+// stage: scan
+1 // a comment, not two slashes
+/ 2
+// expect: NUMBER 1 1.0
+// expect: SLASH / null
+// expect: NUMBER 2 2.0
+// expect: EOF  null

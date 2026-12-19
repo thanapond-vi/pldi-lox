@@ -1,0 +1,4 @@
+var a = ; // Error at ';': Expect expression.
+print a
+var b = 1; // Error at 'var': Expect ';' after value.
+print b +; // Error at ';': Expect expression.

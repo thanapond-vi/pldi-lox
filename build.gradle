@@ -1,0 +1,47 @@
+// PLDI Lox interpreter. No external dependencies: nothing to download except Gradle itself.
+//
+//   ./gradlew build                       compile everything
+//   ./gradlew loxTest -Psuite=cp1         run a checkpoint's tests (cp1, cp2, cp3, live)
+//   ./gradlew loxTest -Psuite=cp2 -Pfilter=while    only tests whose path contains "while"
+//   ./gradlew run --args="file.lox"       run a Lox file (or no args for the REPL)
+//   ./gradlew installDist                 standalone launcher in build/install/lox/bin/
+
+plugins {
+    id 'java'
+    id 'application'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+application {
+    mainClass = 'lox.Lox'
+    applicationName = 'lox'
+}
+
+tasks.named('run', JavaExec) {
+    standardInput = System.in
+}
+
+sourceSets {
+    runner {
+        java { srcDirs = ['lox-tests/runner/src'] }
+    }
+}
+
+tasks.register('loxTest', JavaExec) {
+    group = 'verification'
+    description = 'Runs a Lox test suite: -Psuite=cp1|cp2|cp3|live [-Pfilter=text]'
+    dependsOn tasks.named('classes'), tasks.named('runnerClasses')
+    classpath = sourceSets.runner.runtimeClasspath
+    mainClass = 'runner.TestRunner'
+    workingDir = projectDir
+    args providers.gradleProperty('suite').orElse('cp1').get(),
+         providers.gradleProperty('filter').orElse('').get()
+    systemProperty 'lox.classpath', sourceSets.main.output.classesDirs.asPath
+    jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8'
+    // Failing Lox tests are reported in the Score line, not as a Gradle failure.
+    ignoreExitValue = true
+}

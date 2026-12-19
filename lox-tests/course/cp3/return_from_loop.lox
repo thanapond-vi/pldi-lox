@@ -1,0 +1,14 @@
+fun firstSquareOver(limit) {
+  var i = 0;
+  while (true) {
+    if (i * i > limit) return i;
+    i = i + 1;
+  }
+}
+print firstSquareOver(10); // expect: 4
+
+fun noReturn() { var x = 1; }
+print noReturn(); // expect: nil
+
+fun bareReturn() { return; }
+print bareReturn(); // expect: nil

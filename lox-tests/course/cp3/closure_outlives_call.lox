@@ -1,0 +1,10 @@
+fun adder(n) {
+  fun add(x) { return x + n; }
+  return add;
+}
+
+var add5 = adder(5);
+var add10 = adder(10);
+print add5(1); // expect: 6
+print add10(1); // expect: 11
+print add5(2); // expect: 7

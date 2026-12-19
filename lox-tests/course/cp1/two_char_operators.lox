@@ -1,0 +1,11 @@
+// stage: scan
+!= == <= >= ! = < >
+// expect: BANG_EQUAL != null
+// expect: EQUAL_EQUAL == null
+// expect: LESS_EQUAL <= null
+// expect: GREATER_EQUAL >= null
+// expect: BANG ! null
+// expect: EQUAL = null
+// expect: LESS < null
+// expect: GREATER > null
+// expect: EOF  null

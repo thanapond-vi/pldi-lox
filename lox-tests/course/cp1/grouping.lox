@@ -1,0 +1,3 @@
+// stage: parse
+(1 + 2) * (3 - 4)
+// expect: (* (group (+ 1.0 2.0)) (group (- 3.0 4.0)))

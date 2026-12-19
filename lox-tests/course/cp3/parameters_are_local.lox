@@ -1,0 +1,4 @@
+var x = "global";
+fun show(x) { print x; }
+show("param"); // expect: param
+print x; // expect: global

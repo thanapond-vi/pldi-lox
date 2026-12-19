@@ -1,0 +1,4 @@
+// stage: parse
+(1 +
+  2
+  3) // Error at '3': Expect ')' after expression.

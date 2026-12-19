@@ -1,0 +1,9 @@
+fun twice(f) {
+  fun g(x) { return f(f(x)); }
+  return g;
+}
+
+fun addOne(x) { return x + 1; }
+
+print twice(addOne)(5); // expect: 7
+print twice(twice(addOne))(0); // expect: 4

@@ -1,0 +1,8 @@
+// stage: scan
+"one
+two"
+@ // Error: Unexpected character.
+// expect: STRING "one
+// expect: two" one
+// expect: two
+// expect: EOF  null

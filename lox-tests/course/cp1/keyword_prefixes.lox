@@ -1,0 +1,8 @@
+// stage: scan
+orchid or _x1 nil0 classy
+// expect: IDENTIFIER orchid null
+// expect: OR or null
+// expect: IDENTIFIER _x1 null
+// expect: IDENTIFIER nil0 null
+// expect: IDENTIFIER classy null
+// expect: EOF  null
